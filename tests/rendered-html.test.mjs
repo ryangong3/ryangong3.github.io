@@ -32,7 +32,9 @@ test("server-renders Ryan Gong's interactive portfolio", async () => {
   assert.match(html, /<title>Ryan Gong \| Social Media Specialist<\/title>/i);
   assert.match(html, /RYAN GONG/);
   assert.match(html, /SOCIAL MEDIA SPECIALIST/);
-  assert.match(html, /作品集/);
+  assert.match(html, /<html lang="en"/);
+  assert.match(html, /<h2>Portfolio<\/h2>/);
+  assert.equal(html.match(/<div class="role-list"><article><span>.*?<\/span><h3>(.*?)<\/h3>/)?.[1], "Web Design");
   assert.match(html, /HoopSprout/);
   assert.match(html, /ClickStone Media/);
   assert.match(html, /CHIN CHINE/);
@@ -47,8 +49,6 @@ test("keeps bilingual interactions and real project links in source", async () =
   assert.match(page, /type Language = "zh" \| "en"/);
   assert.match(page, /type ZoneKey = "mind" \| "repair" \| "create"/);
   assert.match(page, /ryan-portfolio-language/);
-  assert.match(page, /window\.navigator\.language\.toLowerCase\(\)/);
-  assert.match(page, /browserLanguage\.startsWith\("zh"\) \? "zh" : "en"/);
   assert.match(page, /saved === "zh" \|\| saved === "en"/);
   assert.match(page, /Social Strategy & Content Planning/);
   assert.match(page, /Social Media Specialist/);

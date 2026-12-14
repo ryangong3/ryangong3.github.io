@@ -295,6 +295,7 @@ const copy = {
     rolesEyebrow: "SOCIAL MEDIA / TORONTO",
     rolesTitle: "我的专业方向",
     roles: [
+      ["Web Design", "设计适配电脑与手机的网站，兼顾品牌视觉、内容结构和清晰易用的导航。"],
       ["Social Media Specialist", "制定内容方向、维护社交账号、管理发布节奏，并根据受众反馈持续优化。"],
       ["Content Creator", "独立完成图片、文案、短视频与活动素材，适配不同平台和传播场景。"],
       ["Digital Content Producer", "整合视频剪辑、动态视觉、网页内容与 AI 工具，推进跨平台内容生产。"],
@@ -386,6 +387,7 @@ const copy = {
     rolesEyebrow: "SOCIAL MEDIA / TORONTO",
     rolesTitle: "My professional focus",
     roles: [
+      ["Web Design", "Responsive websites with consistent branding, well-organized content and clear navigation across desktop and mobile."],
       ["Social Media Specialist", "Content direction, channel management, publishing cadence and ongoing optimization informed by audience feedback."],
       ["Content Creator", "Independent production of images, copy, short-form video and campaign assets for different platforms and contexts."],
       ["Digital Content Producer", "Integrated video editing, motion graphics, web content and AI tools for cross-platform production."],
@@ -412,7 +414,7 @@ const socialStripIcons = [Brain, GlobeHemisphereWest, Monitor, FilmSlate, FilmSt
 const otherStripIcons = [Code, Monitor, Wrench, Wrench, FilmStrip, Sparkle];
 
 export default function Home() {
-  const [language, setLanguage] = useState<Language>("zh");
+  const [language, setLanguage] = useState<Language>("en");
   const [active, setActive] = useState<ZoneKey>("create");
   const [hasInteracted, setHasInteracted] = useState(false);
   const [activeVideo, setActiveVideo] = useState<(typeof videos)[number] | null>(null);
@@ -421,11 +423,7 @@ export default function Home() {
     const saved = window.localStorage.getItem("ryan-portfolio-language");
     if (saved === "zh" || saved === "en") {
       setLanguage(saved);
-      return;
     }
-
-    const browserLanguage = window.navigator.language.toLowerCase();
-    setLanguage(browserLanguage.startsWith("zh") ? "zh" : "en");
   }, []);
 
   useEffect(() => {

@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = new URL(`${protocol}://${host}`);
   const title = "Ryan Gong | Social Media Specialist";
   const description =
-    "Ryan Gong 的互动作品集：社交媒体策略、账号运营、短视频制作、品牌内容与数字营销。";
+    "Ryan Gong’s interactive portfolio covers social media strategy, account management, short-form video, brand content and digital marketing.";
 
   return {
     metadataBase: baseUrl,
@@ -59,7 +59,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN">
+    <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
